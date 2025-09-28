@@ -20,7 +20,7 @@ This page displays the schematics of each module in the RISC-V CPU system
 
 ## Fetch
 
-Coming soon
+![Fetch](images/riscv_fetch_diagram.png)
 
 ## Instruction Decoder
 
