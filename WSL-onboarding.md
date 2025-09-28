@@ -16,11 +16,20 @@ The purpose of this document is to quickly and seamlessly get set up and begin c
 
 The first step is to install Windows Subsystem for Linux, which will be a convenient tool for using VSCode and Git. Details of how to install it can be found here: [Installing WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
 1. Open a Windows commmand prompt terminal as an Administrator
-2. Type ```wsl --install Ubuntu-22.04```
+2. Install WSL
+    ```
+    wsl --install Ubuntu-22.04
+    ```
 3. You will be prompted to create a new UNIX username and password
-4. Type ```wsl --set-default-version 2``` to use WSL2
+4. Set the default version to WSL2 
+    ```
+    wsl --set-default-version 2
+    ```
 5. Once registered, the installation will be complete. Close the terminal
-6. To open WSL2 again, open a Windows terminal and type ```wsl -d Ubuntu-22.04```
+6. To open WSL2 again 
+    ```
+    wsl -d Ubuntu-22.04
+    ```
 
 ## Adding an SSH Key to your GitHub Account
 
@@ -36,14 +45,21 @@ GitHub uses Git to manage repositories. Some common actions you can perform in G
 8.	Creating and reviewing pull (merge) requests on the GitHub website
 
 To be able to perform anything on a repository using Git, you need to attach an SSH key to your computer and your GitHub account. Secure-Shell Protocol is a way to securely communicate between your remote repository and your local system. I have found that adding an SSH key can be tricky on the first try, so please follow these instructions and hopefully it will work:
-1. Open a Windows command prompt and type ```wsl -d Ubuntu-22.04```
+1. Open WSL 
+    ```
+    wsl -d Ubuntu-22.04
+    ```
     - This will open the WSL2 terminal for you, which should look like this: ![wsl_terminal](images/wsl_terminal.png)
 
 ### Generating an SSH Key
 
 Follow this page for more information: [Generating an SSH Key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
-2. Type `ssh-keygen -t ed25519 -C “example@example.com”` into your WSL command prompt, replacing the email with your GitHub account email
+2. In WSL command prompt
+    ```
+    ssh-keygen -t ed25519 -C “example@example.com”
+    ```
+    And replace the email with your GitHub account email
 3. Press Enter when it says `Enter file in which to save the key (/home/$USER/.ssh/id_ed25519)` to save your key to the default directory
 4. When prompted, enter a passphrase you will remember (or enter to continue without a passphrase) and verify that that is your passphrase by typing it again when prompted
     - It is not recommended to proceed without a passphrase for security reasons
@@ -51,15 +67,26 @@ Follow this page for more information: [Generating an SSH Key](https://docs.gith
 ### Adding the SSH Key
 Then, follow this guide: [Adding a New SSH Key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 
-5. In your WSL terminal, type in `cd /home/USER/` where `USER` is your WSL username that you configured when you installed WSL
-6. Type `clip.exe < ~/.ssh/id_ed25519.pub` to copy the contents of your public key to your clipboard
-7. Go to GitHub  My Account  Settings  SSH and GPG Keys and add your key
+5. In your WSL terminal, navigate to the home directory
+    ```
+    cd /home/USER/
+    ``` 
+    Where `USER` is your WSL username that you configured when you installed WSL
+6. Copy the contents of your public key to your clipboard
+    ```
+    clip.exe < ~/.ssh/id_ed25519.pub
+    ```
+7. Go to GitHub -> My Account -> Settings -> SSH and GPG Keys and add your key
     - Add the SSH key, name it, and paste the contents of the public key you copied into the field specified
 
 ### Testing your SSH Connection
 Lastly, follow this guide as well: [Testing your SSH Connection](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection)
 
-8. Test your SSH connection by typing `ssh -T git@github.com` which should then say:
+8. Test your SSH connection
+    ```
+    ssh -T git@github.com
+    ``` 
+    which should then say:
     - `“The authenticity of host 'github.com (140.82.114.4)' can't be established.`
     - `ED25519 key fingerprint is <your_key_fingerprint_here>`
     - `This key is not known by any other names`
@@ -72,14 +99,23 @@ If you reach this point, then you have successfully added your SSH key to your W
 
 ## Cloning the RISC-V Project
 Once you have configured your SSH keys, you can now clone the risc-v repository to your own local WSL storage. To do so, use your WSL terminal to:
-1. Type `git clone https://github.com/UTOSS/risc-v.git`
+1. Clone the repo
+    ```
+    git clone https://github.com/UTOSS/risc-v.git
+    ```
     - It should then clone the project as follows:
     - ![cloning-the-repo](images/clone_repo.png)
-2. Once that is done, check that you are up to date on the branch by first typing  `git branch`
+2. Once that is done, check first that you are up to date on the branch 
+    ```
+    git branch
+    ```
     - This should tell you that you are on the main branch:
     - ![check-on-main-branch](images/on_main_branch.png)
-3. If you want to update your branch, type `git pull`
-    - This should show you that thge branch either has been updated or was already up-to-date
+3. To update your branch 
+    ```
+    git pull
+    ```
+    - This should show you that the branch either has been updated or was already up-to-date
 
 ## Installing VSCode and Opening the Repo in WSL 
 Once you have cloned the repo in WSL, you can open it using VSCode. To do so, you need to:
@@ -94,9 +130,24 @@ Once you have cloned the repo in WSL, you can open it using VSCode. To do so, yo
 
 ## Working with Branches
 It should be noted that we do not push to the main branch. Rather, you must create your own branch, make your changes, and then create a pull request (PR) to merge your changes with the main branch. To create your own branch, do the following in your WSL terminal:
-1. Type `git branch <branch_name>` to create your branch
-2. Type `git checkout <branch_name>` to switch from the main branch to the branch you just made
+1. Create your branch
+    ```
+    git branch <branch_name>
+    ```
+2. Switch from the main branch to the branch that you just made
+    ```
+    git checkout <branch_name>
+    ```
 3. Make your changes to the repo
-4. Type `git add <file>` to stage each file that you changed/added/deleted
-5. Type `git commit <file> -m "<message>"` to commit your staged changes and replace `<message>` with a description of your changes
-6. Type `git push origin <branch_name>` to push your changes to your branch
+4. Stage each file that you changed/added/deleted, separating files by a space
+    ```
+    git add <file>
+    ```
+5. Commit your staged changes and replace `<message>` with a description of your changes 
+    ```
+    git commit <file> -m "<message>"
+    ``` 
+6. Push your changes to your branch 
+    ```
+    git push origin <branch_name>
+    ```
