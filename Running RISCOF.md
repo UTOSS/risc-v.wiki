@@ -11,6 +11,7 @@ differences.
 You can read more about RISCOF [here](https://riscof.readthedocs.io/en/stable/)
 
 To run RISCOF against your branch, do this:
+
 1. ```bash
    make riscof_build_dut
    ```
