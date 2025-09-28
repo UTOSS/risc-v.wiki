@@ -17,7 +17,7 @@ The purpose of this document is to quickly and seamlessly get set up and begin c
 The first step is to install Windows Subsystem for Linux, which will be a convenient tool for using VSCode and Git. Details of how to install it can be found here: [Installing WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
 1. Open a Windows commmand prompt terminal as an Administrator
 2. Type ```wsl --install Ubuntu-22.04```
-3. You will be prompted to create a new UNIX 
+3. You will be prompted to create a new UNIX username and password
 4. Type ```wsl --set-default-version 2``` to use WSL2
 5. Once registered, the installation will be complete. Close the terminal
 6. To open WSL2 again, open a Windows terminal and type ```wsl -d Ubuntu-22.04```
