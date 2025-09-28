@@ -24,7 +24,7 @@ This page displays the schematics of each module in the RISC-V CPU system
 
 ## Instruction Decoder
 
-Coming soon
+![Decode](images/riscv_instruction_decode_types_diagram.png)
 
 ## Memory
 
