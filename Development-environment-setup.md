@@ -10,7 +10,9 @@ not officially suported.
 
 <details>
 <summary>WSL</summary>
+
 For setup instructions, see [WSL Setup Guide](onboarding.md)
+
 </details>
 
 <details>
