@@ -11,7 +11,7 @@ not officially suported.
 <details>
 <summary>WSL</summary>
 
-For setup instructions, see [WSL Setup Guide](onboarding)
+For setup instructions, see [WSL Onboarding](WSL-onboarding)
 
 </details>
 
