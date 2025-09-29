@@ -32,5 +32,5 @@ Coming soon
 
 ## Control Finite State Machine (Control FSM)
 
-Coming soon
+![FSM](images/riscv_controlfsm_diagram.png)
 
