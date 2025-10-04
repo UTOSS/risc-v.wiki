@@ -7,8 +7,9 @@ This page displays the schematics of each module in the RISC-V CPU system
 2. [Arithmetic Logic Unit (ALU)](#arithmetic-logic-unit-alu)
 3. [Fetch](#fetch)
 4. [Instruction Decoder](#instruction-decoder)
-5. [Memory](#memory)
+5. [ALU Decoder](#alu-decoder)
 6. [Control Finite State Machine (Control FSM)](#control-finite-state-machine-control-fsm)
+7. [Memory](#memory)
 
 ## Top-Level Module
 
@@ -26,11 +27,13 @@ This page displays the schematics of each module in the RISC-V CPU system
 
 ![Decode](images/riscv_instruction_decode_types_diagram.png)
 
-## Memory
-
-Coming soon
+### ALU Decoder
+![ALU-Decode](images/riscv_alu_decoder_diagram.png)
 
 ## Control Finite State Machine (Control FSM)
 
 ![FSM](images/riscv_controlfsm_diagram.png)
 
+## Memory
+
+Coming soon
