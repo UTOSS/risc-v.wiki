@@ -27,7 +27,7 @@ This page displays the schematics of each module in the RISC-V CPU system
 
 ![Decode](images/riscv_instruction_decode_types_diagram.png)
 
-### ALU Decoder
+## ALU Decoder
 ![ALU-Decode](images/riscv_alu_decoder_diagram.png)
 
 ## Control Finite State Machine (Control FSM)
@@ -36,4 +36,4 @@ This page displays the schematics of each module in the RISC-V CPU system
 
 ## Memory
 
-Coming soon
+![MA](images/riscv_ma_diagram.png)
