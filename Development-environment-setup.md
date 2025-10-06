@@ -46,7 +46,7 @@ you can probably figure out how to modify the instructions accordingly.
    ```
 3. (optional) [Set up
    `oh-my-zsh`](https://github.com/ohmyzsh/ohmyzsh?tab=readme-ov-file#basic-installation)
-4. Biuld Icarus Verilog
+4. Build Icarus Verilog
    ```bash
    ICARUS_SRC_TAR="v12_0.tar.gz"
    ICARUS_SRC_URL="https://github.com/steveicarus/iverilog/archive/refs/tags/${ICARUS_SRC_TAR}"
@@ -68,6 +68,108 @@ you can probably figure out how to modify the instructions accordingly.
    # quick sanity check
    iverilog -V
    ```
+5. Install [Docker for Windows](https://docs.docker.com/desktop/setup/install/windows-install/);
+   make sure to check the "Use WSL 2 instead of Hyper-V" checkbox during installation. On Ubuntu,
+   you can install [Docker Desktop](https://docs.docker.com/desktop/setup/install/linux/ubuntu/) or
+   get it your package manager.
+6. Get yourself a GitHub access token:
+   1. On GitHub, go to **Settings**:
+
+      <img src="images/settings.png" width=300 />
+
+   2. Navigate to **Developer Settings** in the panel on the left:
+
+      <img src="images/developer-settings.png" width=300 />
+
+   3. Navigate to **Personal access tokens** > **Tokens (classic)**:
+
+      <img src="images/personal-access-tokens.png" width=300 />
+
+   4. Click **Generate new token** > **Generate new token (classic)**:
+
+      <img src="images/generate-personal-access-token.png" width=300 />
+
+   5. Call it whatever you want, set expiry to 7 days and pick `write:pacakges` scope:
+
+      <img src="images/personal-access-token-setup.png" width=600 />
+
+   6. Copy the new personal access token:
+
+      <img src="images/copy-personal-access-token.png" width=600 />
+7. Login into GHCR (GitHub Container Registry) via docker using the token you just created:
+   ```bash
+   export GHCR_TOKEN="<paste token here>"
+   echo $GHCR_TOKEN | docker login ghcr.io -u <your github username> --password-stdin
+   ```
+   Make sure you see `Login Succeeded`
+8. Get RISC-V toolchain from our Docker image. Toolchain is a collection of binraires needed to run
+   programs on a specific architecture (in this case RISC-V), these include assemblers, compilers,
+   linkers and debuggers. Since it takes quite a bit of time to build it from source -- we uploaded
+   a docker contianer with the binaries, compiled to run on x86 architecutres. Essentially this
+   means that the toolchain can be used to cross-compile programs for RISC-V on an x86-based
+   computer. Perform the following commands in a shell in WSL.
+   1. Set up some variables in shell:
+      ```bash
+      DOCKER_IMAGE="ghcr.io/utoss/risc-v-toolchain:latest"
+      INSTALL_DIR="/opt/riscv"
+      TEMP_CONTAINER="riscv-toolchain-temp"
+      ```
+   2. Start the toolchain container so that we can copy the binaries from it:
+      ```bash
+      sudo docker create --name ${TEMP_CONTAINER} ${DOCKER_IMAGE}
+      ```
+      (by default, `docker` command will only work with `sudo`); this will also download the image
+      from GHCR, which you just looged into through Docker client
+   3. Copy the toolchain files from the container to WSL:
+      ```bash
+      docker cp ${TEMP_CONTAINER}:/opt/riscv/. ${INSTALL_DIR}/
+      ```
+   4. Make sure you own them:
+      ```bash
+      sudo chown -R $(id -u):$(id -g) ${INSTALL_DIR}
+      ```
+   5. Get rid of the temporary docker container:
+      ```bash
+      docker rm ${TEMP_CONTAINER}
+      ```
+   6. Add RISC-V toolchain to your `PATH`, i.e. so that you can run the executables without
+      specifying complete path to their location:
+      ```bash
+      BASHRC_LINE='export PATH="/opt/riscv/bin:$PATH"'
+      echo "${BASHRC_LINE}" >> ~/.bashrc
+      source ~/.bashrc # this line will make sure the PATH variable is also update for your current shell sesison
+      ```
+   7. Do a quick test by running
+      ```bash
+      riscv32-unknown-elf-gcc --version
+      ```
+      If this does list the version of the compiler, things are set up correctly.
+7. Instal SAIL simulator. This is a reference model for us to test our implementation of RISC-V
+   against.
+   ```bash
+   SAIL_RISCV_VERSION=0.7
+   SAIL_RISCV_ZIP_NAME=sail_riscv-Linux-x86_64.tar.gz
+   SAIL_RISCV_ZIP_URL=https://github.com/riscv/sail-riscv/releases/download/${SAIL_RISCV_VERSION}/${SAIL_RISCV_ZIP_NAME}
+   SAIL_RISCV_ZIP_HASH="6b8c3abc3126ce14911a3dec46ff540a60841ef090898f72c4c6f9b0b825efab  ${SAIL_RISCV_ZIP_NAME}"
+
+   mkdir -p /tmp/sail-riscv
+   cd /tmp/sail-riscv
+   wget ${SAIL_RISCV_ZIP_URL}
+   echo ${SAIL_RISCV_ZIP_HASH} | sha256sum -c
+   tar -xzf ${SAIL_RISCV_ZIP_NAME}
+   sudo mv sail_riscv-Linux-x86_64/bin/* /usr/local/bin/
+   cd ..
+   sudo rm -r /tmp/sail-riscv
+   cd /usr/local/bin
+   sudo mv riscv_sim_rv32d riscv_sim_RV32
+   sudo mv riscv_sim_rv64d riscv_sim_RV64
+   ```
+8. Install RISCOF:
+   ```bash
+   sudo apt update
+   sudo apt install -y python3 python3-pip
+   pip3 install riscof
+   ```
 
 ### Smoke test
 
@@ -75,3 +177,6 @@ Run the following command while in the RISC-V repo and make sure that you don't 
 ```bash
 make run_tb
 ```
+
+Follow the instructions in [Running RISCOF](Running-RISCOF.md) to make sure RISCOF dependencies are
+installed correctly.
