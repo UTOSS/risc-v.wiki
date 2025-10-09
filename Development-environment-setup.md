@@ -180,3 +180,9 @@ make run_tb
 
 Follow the instructions in [Running RISCOF](Running-RISCOF.md) to make sure RISCOF dependencies are
 installed correctly.
+
+### Recommended VSCode extensions
+
+* [VaporView](https://marketplace.visualstudio.com/items?itemName=lramseyer.vaporview)
+* [WaveTrace](https://marketplace.visualstudio.com/items?itemName=wavetrace.wavetrace)
+* [HDL support](https://marketplace.visualstudio.com/items?itemName=mshr-h.VerilogHDL)
