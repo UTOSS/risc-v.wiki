@@ -181,7 +181,7 @@ Run the following command while in the RISC-V repo and make sure that you don't 
 make run_tb
 ```
 
-Follow the instructions in [Running RISCOF](Running-RISCOF.md) to make sure RISCOF dependencies are
+Follow the instructions in [Running RISCOF](Running-RISCOF) to make sure RISCOF dependencies are
 installed correctly.
 
 ### Recommended VSCode extensions
