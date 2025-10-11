@@ -99,9 +99,10 @@ you can probably figure out how to modify the instructions accordingly.
 7. Login into GHCR (GitHub Container Registry) via docker using the token you just created:
    ```bash
    export GHCR_TOKEN="<paste token here>"
-   echo $GHCR_TOKEN | docker login ghcr.io -u <your github username> --password-stdin
+   echo $GHCR_TOKEN | sudo docker login ghcr.io -u <your github username> --password-stdin
    ```
-   Make sure you see `Login Succeeded`
+   Make sure you see `Login Succeeded`; make sure to use `sudo` here, unless you know how to
+   configure Docker to run without `sudo` which is outside of the scope of this setup
 8. Get RISC-V toolchain from our Docker image. Toolchain is a collection of binraires needed to run
    programs on a specific architecture (in this case RISC-V), these include assemblers, compilers,
    linkers and debuggers. Since it takes quite a bit of time to build it from source -- we uploaded
@@ -114,16 +115,14 @@ you can probably figure out how to modify the instructions accordingly.
       INSTALL_DIR="/opt/riscv"
       TEMP_CONTAINER="riscv-toolchain-temp"
       ```
-   2. Pull the docker image:
+   2. Pull the docker image from GHCR:
       ```bash
-      docker pull ${DOCKER_IMAGE}
+      sudo docker pull ${DOCKER_IMAGE}
       ```
    3. Start the toolchain container so that we can copy the binaries from it:
       ```bash
       sudo docker create --name ${TEMP_CONTAINER} ${DOCKER_IMAGE}
       ```
-      (by default, `docker` command will only work with `sudo`); this will also download the image
-      from GHCR, which you just looged into through Docker client
    4. Copy the toolchain files from the container to WSL:
       ```bash
       sudo docker cp ${TEMP_CONTAINER}:/opt/riscv/. ${INSTALL_DIR}/
@@ -141,7 +140,7 @@ you can probably figure out how to modify the instructions accordingly.
       ```bash
       BASHRC_LINE='export PATH="/opt/riscv/bin:$PATH"'
       echo "${BASHRC_LINE}" >> ~/.bashrc
-      source ~/.bashrc # this line will make sure the PATH variable is also update for your current shell sesison
+      source ~/.bashrc # this line will make sure the PATH variable is also updated for your current shell sesison
       ```
    8. Do a quick test by running
       ```bash
