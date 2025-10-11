@@ -114,32 +114,36 @@ you can probably figure out how to modify the instructions accordingly.
       INSTALL_DIR="/opt/riscv"
       TEMP_CONTAINER="riscv-toolchain-temp"
       ```
-   2. Start the toolchain container so that we can copy the binaries from it:
+   2. Pull the docker image:
+      ```bash
+      docker pull ${DOCKER_IMAGE}
+      ```
+   3. Start the toolchain container so that we can copy the binaries from it:
       ```bash
       sudo docker create --name ${TEMP_CONTAINER} ${DOCKER_IMAGE}
       ```
       (by default, `docker` command will only work with `sudo`); this will also download the image
       from GHCR, which you just looged into through Docker client
-   3. Copy the toolchain files from the container to WSL:
+   4. Copy the toolchain files from the container to WSL:
       ```bash
-      docker cp ${TEMP_CONTAINER}:/opt/riscv/. ${INSTALL_DIR}/
+      sudo docker cp ${TEMP_CONTAINER}:/opt/riscv/. ${INSTALL_DIR}/
       ```
-   4. Make sure you own them:
+   5. Make sure you own them:
       ```bash
       sudo chown -R $(id -u):$(id -g) ${INSTALL_DIR}
       ```
-   5. Get rid of the temporary docker container:
+   6. Get rid of the temporary docker container:
       ```bash
       docker rm ${TEMP_CONTAINER}
       ```
-   6. Add RISC-V toolchain to your `PATH`, i.e. so that you can run the executables without
+   7. Add RISC-V toolchain to your `PATH`, i.e. so that you can run the executables without
       specifying complete path to their location:
       ```bash
       BASHRC_LINE='export PATH="/opt/riscv/bin:$PATH"'
       echo "${BASHRC_LINE}" >> ~/.bashrc
       source ~/.bashrc # this line will make sure the PATH variable is also update for your current shell sesison
       ```
-   7. Do a quick test by running
+   8. Do a quick test by running
       ```bash
       riscv32-unknown-elf-gcc --version
       ```
