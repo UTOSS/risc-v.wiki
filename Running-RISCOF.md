@@ -12,23 +12,28 @@ You can read more about RISCOF [here](https://riscof.readthedocs.io/en/stable/)
 
 To run RISCOF against your branch, do this:
 
-1. Build our Design Under Test module
+1. Add RISCOF to your PATH variables. This is important in order to run the next riscof commands
+   ```bash
+   export PATH="$HOME/.local/bin:$PATH"
+   source ~/.bashrc
+   ```
+2. Build our Design Under Test module
    ```bash
    make riscof_build_dut
    ```
-2. Make sure that our YAML configuration RISCOF is correct
+3. Make sure that our YAML configuration RISCOF is correct
    ```bash
    make riscof_validateyaml
    ```
-3. Get the latest test database
+4. Get the latest test database
    ```bash
    make riscof_clone_archtest
    ```
-4. Make RISCOF figure out which tests need to be ran against our implementation
+5. Make RISCOF figure out which tests need to be ran against our implementation
    ```bash
    make riscof_generate_testlist
    ```
-5. Actually run RISCOF
+6. Actually run RISCOF
    ```bash
    make riscof_run
    ```
