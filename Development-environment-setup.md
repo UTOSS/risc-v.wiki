@@ -48,9 +48,9 @@ you can probably figure out how to modify the instructions accordingly.
    `oh-my-zsh`](https://github.com/ohmyzsh/ohmyzsh?tab=readme-ov-file#basic-installation)
 4. Build Icarus Verilog
    ```bash
-   ICARUS_SRC_TAR="v12_0.tar.gz"
+   ICARUS_SRC_TAR="s20251012.tar.gz"
    ICARUS_SRC_URL="https://github.com/steveicarus/iverilog/archive/refs/tags/${ICARUS_SRC_TAR}"
-   ICARUS_SRC_HASH='a68cb1ef7c017ef090ebedb2bc3e39ef90ecc70a3400afb4aa94303bc3beaa7d  v12_0.tar.gz'
+   ICARUS_SRC_HASH="97776c5dd1ee09157f7cb9f48978c7687b9157b09fa7029c0f9378aac9a6f58c  ${ICARUS_SRC_TAR}"
 
    cd /tmp
    wget "${ICARUS_SRC_URL}"
