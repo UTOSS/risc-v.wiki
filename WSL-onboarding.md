@@ -1,6 +1,6 @@
 # UTOSS RISC-V Project Onboarding
 
-The purpose of this document is to quickly and seamlessly get set up and begin contributing to the RISC-V open-source processor project with the University of Toronto Open-Source Society. This guide is a work-in-progress so it will be updated with more information that I gather.
+The purpose of this document is to quickly and seamlessly get set up and begin contributing to the RISC-V open-source processor project with the University of Toronto Open-Source Society.
 
 ![risc-v-top-diagram](images/riscv_top_diagram.png)
 

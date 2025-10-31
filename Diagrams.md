@@ -11,7 +11,7 @@ This page displays the schematics of each module in the RISC-V multi-cycle CPU s
 6. [Register File](#register-file)
 7. [Control Finite State Machine (Control FSM)](#control-finite-state-machine-control-fsm)
 8. [Memory](#memory)
-
+9. [Memory Loader](#memory-loader)
 ## Top-Level Module
 
 ![Top](images/riscv_top_diagram.png)
@@ -41,3 +41,6 @@ This page displays the schematics of each module in the RISC-V multi-cycle CPU s
 ## Memory
 
 ![MA](images/riscv_ma_diagram.png)
+
+## Memory Loader
+![MemoryLoader](images/riscv_memoryloader_diagram.png)
