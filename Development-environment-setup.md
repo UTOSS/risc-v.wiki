@@ -173,17 +173,18 @@ you can probably figure out how to modify the instructions accordingly.
    sudo apt install -y python3 python3-pip
    pip3 install riscof
    ```
-9. Build SVlint.
+9. Install SVlint:
    ```
    SVLINT_VERSION="0.9.3"
+   # if you are on a linux-based distro or WSL with x86 arch
    SVLINT_ZIP_NAME="svlint-v${SVLINT_VERSION}-x86_64-lnx.zip"
+   # if you are on a mac with apple silicon
+   SVLINT_ZIP_NAME="svlint-v${SVLINT_VERSION}-aarch64-mac.zip"
    SVLINT_ZIP_URL="https://github.com/dalance/svlint/releases/download/v${SVLINT_VERSION}/${SVLINT_ZIP_NAME}"
-   SVLINT_ZIP_HASH="df44caa38e0cddd09bafa93365d489e47f4823bdda26aa923028c2f06df90456  ${SVLINT_ZIP_NAME}"
 
    mkdir -p /tmp/svlint
    cd /tmp/svlint && \
    wget ${SVLINT_ZIP_URL}
-   echo ${SVLINT_ZIP_HASH} | sha256sum -c
    unzip ${SVLINT_ZIP_NAME}
    sudo mv bin/* /usr/local/bin/
    cd .. && rm -r /tmp/svlint
