@@ -147,7 +147,7 @@ you can probably figure out how to modify the instructions accordingly.
       riscv32-unknown-elf-gcc --version
       ```
       If this does list the version of the compiler, things are set up correctly.
-7. Instal SAIL simulator. This is a reference model for us to test our implementation of RISC-V
+9. Instal SAIL simulator. This is a reference model for us to test our implementation of RISC-V
    against.
    ```bash
    SAIL_RISCV_VERSION=0.7
@@ -167,32 +167,32 @@ you can probably figure out how to modify the instructions accordingly.
    sudo mv riscv_sim_rv32d riscv_sim_RV32
    sudo mv riscv_sim_rv64d riscv_sim_RV64
    ```
-8. Install RISCOF:
-   ```bash
-   sudo apt update
-   sudo apt install -y python3 python3-pip
-   pip3 install riscof
-   ```
-9. Install SVlint:
-   ```bash
-   SVLINT_VERSION="0.9.3"
-   # if you are on a linux-based distro or WSL with x86 arch
-   SVLINT_ZIP_NAME="svlint-v${SVLINT_VERSION}-x86_64-lnx.zip"
-   # if you are on a mac with apple silicon
-   SVLINT_ZIP_NAME="svlint-v${SVLINT_VERSION}-aarch64-mac.zip"
-   SVLINT_ZIP_URL="https://github.com/dalance/svlint/releases/download/v${SVLINT_VERSION}/${SVLINT_ZIP_NAME}"
+10. Install RISCOF:
+    ```bash
+    sudo apt update
+    sudo apt install -y python3 python3-pip
+    pip3 install riscof
+    ```
+11. Install SVlint:
+    ```bash
+    SVLINT_VERSION="0.9.3"
+    # if you are on a linux-based distro or WSL with x86 arch
+    SVLINT_ZIP_NAME="svlint-v${SVLINT_VERSION}-x86_64-lnx.zip"
+    # if you are on a mac with apple silicon
+    SVLINT_ZIP_NAME="svlint-v${SVLINT_VERSION}-aarch64-mac.zip"
+    SVLINT_ZIP_URL="https://github.com/dalance/svlint/releases/download/v${SVLINT_VERSION}/${SVLINT_ZIP_NAME}"
 
-   mkdir -p /tmp/svlint
-   cd /tmp/svlint && \
-   wget ${SVLINT_ZIP_URL}
-   unzip ${SVLINT_ZIP_NAME}
-   sudo mv bin/* /usr/local/bin/
-   cd .. && rm -r /tmp/svlint
+    mkdir -p /tmp/svlint
+    cd /tmp/svlint && \
+    wget ${SVLINT_ZIP_URL}
+    unzip ${SVLINT_ZIP_NAME}
+    sudo mv bin/* /usr/local/bin/
+    cd .. && rm -r /tmp/svlint
 
-   # quick check
-   svlint --version
-   ```
-   If the last command does not work, check that `echo $PATH` contains `/usr/local/bin`
+    # quick check
+    svlint --version
+    ```
+    If the last command does not work, check that `echo $PATH` contains `/usr/local/bin`
 
 
 ### Smoke test
