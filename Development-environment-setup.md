@@ -192,7 +192,7 @@ you can probably figure out how to modify the instructions accordingly.
    # quick check
    svlint --version
    ```
-   If the last command does not work, check that `echo $PATH` shows `/usr/local/bin`
+   If the last command does not work, check that `echo $PATH` contains `/usr/local/bin`
 
 
 ### Smoke test
