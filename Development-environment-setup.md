@@ -174,7 +174,7 @@ you can probably figure out how to modify the instructions accordingly.
    pip3 install riscof
    ```
 9. Install SVlint:
-   ```
+   ```bash
    SVLINT_VERSION="0.9.3"
    # if you are on a linux-based distro or WSL with x86 arch
    SVLINT_ZIP_NAME="svlint-v${SVLINT_VERSION}-x86_64-lnx.zip"
