@@ -214,7 +214,7 @@ you can probably figure out how to modify the instructions accordingly.
       ./configure      # Configure and create Makefile
       make -j `nproc`  # Build Verilator itself (if error, try just 'make')
       sudo make install
-      ```
+   ```
 
 ### Smoke test
 
