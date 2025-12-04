@@ -9,7 +9,8 @@ The purpose of this document is to quickly and seamlessly get set up and begin c
 2. [Adding an SSH Key to your GitHub Account](#adding-an-ssh-key-to-your-github-account)
 3. [Cloning the RISC-V Project](#cloning-the-risc-v-project)
 4. [Installing VSCode and Opening the Repo in WSL](#installing-vscode-and-opening-the-repo-in-wsl)
-5. [Working with Branches](#working-with-branches)
+5. [Installing GitKraken (Optional)](#installing-gitkraken-optional)
+6. [Working with Branches](#working-with-branches)
 
 
 ## Installing WSL
@@ -127,6 +128,25 @@ Once you have cloned the repo in WSL, you can open it using VSCode. To do so, yo
 5. Click on “Connect to WSL” and it will open your WSL
 6. Once WSL opens in VSCode, click on "Open Folder" and navigate to the directory in which you cloned the repo
 7. This should allow you to open the repo in VSCode and now you can view the repo, edit it, and push your changes
+
+## Installing GitKraken (Optional)
+One nice (optional) tool for visualizing the RISC-V repo (and any public repo, at least for the free plan) is to use GitKraken. To install GitKraken, follow the instructions [here](https://help.gitkraken.com/gitkraken-desktop/windows-subsystem-for-linux/) or as below:
+1. Install GitKraken with the following commands in your WSL terminal
+    ```bash
+    wget https://api.gitkraken.dev/releases/production/linux/x64/active/gitkraken-amd64.deb
+    sudo apt install ./gitkraken-amd64.deb
+    ```
+2. Fix any broken dependencies:
+    ```bash
+    sudo apt --fix-broken install
+    ```
+3. Launch GitKraken
+    ```bash
+    gitkraken
+    ```
+4. Log in to your GitHub account
+
+To learn more about what comes with GitKraken plans, see this link to [GitKraken Plans](https://www.gitkraken.com/pricing?source=paid_search&utm_term=gitkraken%20pro&utm_campaign=GKC+-+Search+-+Brand&utm_source=adwords&utm_medium=ppc&hsa_acc=1130375851&hsa_cam=14828190375&hsa_grp=171906152632&hsa_ad=748764784719&hsa_src=g&hsa_tgt=kwd-1187925951978&hsa_kw=gitkraken%20pro&hsa_mt=b&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=14828190375&gbraid=0AAAAADeUjDHBc4HcBaQ7XLYo_UvFju1YH&gclid=Cj0KCQiA_8TJBhDNARIsAPX5qxTA6mFzWedsJDfkxoKriHzhOVAYJZbGjrskMwIUhVj7EyOBax5nGOYaAoy_EALw_wcB). Since we are a team who emphasizes open-source tools, it is recommended to keep the GitKraken free plan.
 
 ## Working with Branches
 It should be noted that we do not push to the main branch. Rather, you must create your own branch, make your changes, and then create a pull request (PR) to merge your changes with the main branch. To create your own branch, do the following in your WSL terminal:
