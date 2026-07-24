@@ -38,6 +38,6 @@ To run RISCOF against your branch, do this:
    make riscof_run
    ```
 
-At the time of wirting you will see a lot of errors, and that's OK. RISCOF will also generate a
+At the time of writing you will see a lot of errors, and that's OK. RISCOF will also generate a
 report in `riscof/riscof_work/report.html` which you can open in your browser locally to see the
 errors in detail.
